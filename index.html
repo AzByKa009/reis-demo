@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Авто из Кореи, Китая и Японии под ключ</title>
+<meta name="description" content="">
+<!-- Демо: закрыто от поисковиков. На сайте клиента убрать noindex (PERSONALIZE.md, шаг 10) -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0A0E12">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/share.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/sofiaxc-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/sofia-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Фото первого экрана: имя файла не менять, при замене фото положить свои img/hero-ship-*.webp -->
+<link rel="preload" as="image" href="img/hero-ship-900.webp" imagesrcset="img/hero-ship-900.webp 900w, img/hero-ship-1600.webp 1600w, img/hero-ship-2400.webp 2400w" imagesizes="100vw" fetchpriority="high">
+<link rel="stylesheet" href="css/site.css">
+<script src="js/config.js" defer></script>
+<script src="js/util.js" defer></script>
+<script src="js/tracker.js" defer></script>
+<script src="js/build.js" defer></script>
+<script src="js/calc.js" defer></script>
+<script src="js/lead.js" defer></script>
+<script src="js/boot.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+
+<header class="top" id="top">
+  <a class="top__logo" href="#main" data-bind="logo"></a>
+  <span class="demo-tag" data-demo title="Демо-версия: данные и фото для примера">демо</span>
+  <nav class="top__nav" aria-label="Разделы">
+    <a href="#voyage">Как везём</a>
+    <a href="#calc">Расчёт</a>
+    <a href="#dossier">Договор</a>
+    <a href="#deliveries">Выдачи</a>
+    <a href="#faq">Вопросы</a>
+  </nav>
+  <a class="top__phone" data-bind="phone" data-goal="click_phone"></a>
+  <a class="btn btn--line top__track" href="#tracker" data-goal="nav_tracker">Где моя машина <span aria-hidden="true">→</span></a>
+</header>
+
+<main id="main">
+
+<!-- ============ ПЕРВЫЙ ЭКРАН ============ -->
+<section class="hero" id="hero" aria-labelledby="hero-title">
+  <picture class="hero__media ph">
+    <img id="hero-img" src="img/hero-ship-900.webp" srcset="img/hero-ship-900.webp 900w, img/hero-ship-1600.webp 1600w, img/hero-ship-2400.webp 2400w" sizes="100vw" width="2400" height="1600" alt="" fetchpriority="high">
+  </picture>
+  <div class="hero__coords" aria-hidden="true"><span data-k="coordA"></span><span data-k="coordMid"></span><span data-k="coordB"></span></div>
+  <div class="hero__body">
+    <p class="hero__live"><i class="pulse" aria-hidden="true"></i><span data-k="heroLive"></span></p>
+    <h1 class="hero__title" id="hero-title" data-k="heroTitle"></h1>
+    <p class="hero__sub" data-k="heroSub"></p>
+    <p class="hero__lead" data-k="heroLead"></p>
+    <div class="hero__actions">
+      <a class="btn btn--accent" href="#calc" data-goal="hero_calc" data-k="heroCta"></a>
+      <div class="seg seg--country" role="radiogroup" aria-label="Откуда везём" id="country-switch"></div>
+    </div>
+  </div>
+  <aside class="tcard" id="tcard" aria-label="Карточка отслеживания, пример">
+    <div class="tcard__top"><span data-k="tcardNo"></span><span data-demo>пример</span></div>
+    <p class="tcard__car" data-k="tcardCar"></p>
+    <p class="tcard__st" data-k="tcardSt"></p>
+    <div class="tcard__bar" aria-hidden="true"><i id="tcard-bar"></i></div>
+    <ul class="tcard__log" id="tcard-log"></ul>
+    <form class="tcard__form" id="tcard-form" novalidate>
+      <label class="sr" for="tcard-input">Номер договора</label>
+      <input id="tcard-input" name="no" inputmode="text" autocomplete="off" spellcheck="false" placeholder="Номер договора, ТР-0412">
+      <button class="btn btn--accent btn--sm" type="submit">Найти</button>
+      <p class="tcard__err" id="tcard-err" role="status" aria-live="polite"></p>
+    </form>
+  </aside>
+  <ol class="hero__route" id="hero-route" aria-label="Семь этапов пути"></ol>
+</section>
+
+<!-- ============ ПУТЬ: 7 ГЛАВ ============ -->
+<div class="voyage" id="voyage">
+  <div class="rail" aria-hidden="true"><i class="rail__fill"></i></div>
+  <!-- главы собираются из SITE.chapters (js/build.js) -->
+  <div id="chapters"></div>
+</div>
+
+<!-- ============ ДОГОВОР И ПЛАТЕЖИ ============ -->
+<section class="dossier" id="dossier" aria-labelledby="dossier-title">
+  <div class="wrap dossier__grid">
+    <div class="dossier__text">
+      <p class="dossier__case" data-k="caseNo"></p>
+      <h2 class="dossier__title" id="dossier-title" data-k="dossierTitle"></h2>
+      <p class="dossier__lead" data-k="dossierLead"></p>
+    </div>
+    <figure class="lot" id="lot">
+      <div class="lot__head"><span data-k="lotId"></span><span data-k="lotCar"></span></div>
+      <div class="lot__photo"><img id="lot-img" alt="" loading="lazy" decoding="async" width="1200" height="760"></div>
+      <dl class="lot__rows" id="lot-rows"></dl>
+      <div class="lot__total"><span>Под ключ</span><b id="lot-total"></b></div>
+      <div class="stamp" id="stamp" role="img" aria-label="Печать: реквизиты сверены в ЕГРЮЛ"><svg viewBox="0 0 160 160" aria-hidden="true"><defs><path id="st-c" d="M80,80 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0"/></defs><circle cx="80" cy="80" r="74" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="80" cy="80" r="46" fill="none" stroke="currentColor" stroke-width="1.5"/><text><textPath href="#st-c" startOffset="0">РЕКВИЗИТЫ СВЕРЕНЫ · ЕГРЮЛ · ФНС РОССИИ ·</textPath></text><text x="80" y="76" text-anchor="middle" class="stamp__big">СВЕРЕНО</text><text x="80" y="96" text-anchor="middle" class="stamp__sm" data-k="stampInn"></text></svg></div>
+    </figure>
+  </div>
+  <div class="wrap">
+    <ol class="pays" id="pays" aria-label="Платежи по документам"></ol>
+  </div>
+  <div class="wrap dossier__grid dossier__grid--b">
+    <div>
+      <h3 class="dossier__h3">Что записано в договоре</h3>
+      <ul class="dossier__points" id="dossier-points"></ul>
+      <a class="btn btn--ink" id="contract-link" href="#" data-goal="contract_open">Открыть образец договора</a>
+    </div>
+    <div class="req">
+      <h3 class="dossier__h3">Реквизиты</h3>
+      <dl class="req__rows" id="req-rows"></dl>
+      <div class="req__act">
+        <button class="btn btn--line-ink btn--sm" type="button" id="copy-inn">Скопировать ИНН</button>
+        <a class="btn btn--line-ink btn--sm" id="egrul-link" href="#" target="_blank" rel="noopener" data-goal="egrul">Проверить в ЕГРЮЛ <span aria-hidden="true">↗</span></a>
+      </div>
+      <p class="req__hint">ЕГРЮЛ — государственный реестр юрлиц на сайте ФНС. Вставьте ИНН в поиск: должны совпасть название, адрес и дата регистрации.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ВЫДАЧИ ============ -->
+<section class="deliv" id="deliveries" aria-labelledby="deliv-title">
+  <div class="wrap">
+    <div class="deliv__head">
+      <h2 class="h2" id="deliv-title">Выдачи</h2>
+      <p class="deliv__note"><span data-demo class="demo-mark">демо · фото и отзывы для примера</span><a data-bind="channelLink" class="link" target="_blank" rel="noopener" data-goal="click_channel">Все выдачи в канале <span aria-hidden="true">↗</span></a></p>
+    </div>
+    <div class="deliv__list" id="deliv-list"></div>
+  </div>
+</section>
+
+<!-- ============ ВОПРОСЫ ============ -->
+<section class="faq" id="faq" aria-labelledby="faq-title">
+  <div class="wrap faq__grid">
+    <div class="faq__side">
+      <h2 class="h2" id="faq-title">Вопросы<br>до&nbsp;договора</h2>
+      <p class="faq__ask">Не нашли ответ — <a class="link" href="#lead">спросите менеджера</a>.</p>
+    </div>
+    <div class="faq__list" id="faq-list"></div>
+  </div>
+</section>
+
+<!-- ============ ЗАЯВКА ============ -->
+<section class="lead" id="lead" aria-labelledby="lead-title">
+  <div class="wrap lead__grid">
+    <div class="lead__text">
+      <h2 class="lead__title" id="lead-title" data-k="leadTitle"></h2>
+      <p class="lead__lead" data-k="leadText"></p>
+      <ul class="lead__contacts" id="lead-contacts"></ul>
+    </div>
+    <form class="form" id="lead-form" novalidate>
+      <div class="field">
+        <label for="f-name">Как к вам обращаться</label>
+        <input id="f-name" name="name" autocomplete="given-name" required>
+        <p class="field__err">Напишите имя, хотя бы две буквы</p>
+      </div>
+      <div class="field">
+        <label for="f-phone">Телефон</label>
+        <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 ___ ___-__-__" required>
+        <p class="field__err">Проверьте номер: нужно 10–11 цифр</p>
+      </div>
+      <div class="field field--wide">
+        <label for="f-car">Какую машину ищете <span class="opt">необязательно</span></label>
+        <input id="f-car" name="car" placeholder="Например, Kia K5 2023, до 2,6 млн">
+      </div>
+      <fieldset class="field field--wide">
+        <legend>Куда ответить</legend>
+        <div class="seg seg--channel" id="lead-channel"></div>
+      </fieldset>
+      <div class="field field--wide field--check">
+        <label class="check"><input type="checkbox" name="consent" id="f-consent"><span>Согласен на обработку персональных данных по <a href="consent.html" target="_blank">согласию</a> и <a href="privacy.html" target="_blank">политике</a></span></label>
+        <p class="field__err field__err--consent">Без согласия мы не можем принять заявку</p>
+      </div>
+      <p class="form__calc" id="form-calc" hidden></p>
+      <button class="btn btn--accent btn--wide" type="submit" id="lead-submit">Отправить</button>
+      <p class="form__after" id="lead-after" role="status" aria-live="polite" hidden></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div class="foot__brand"><span class="foot__logo" data-bind="logoText"></span><p data-k="footAbout"></p></div>
+    <dl class="foot__req" id="foot-req"></dl>
+    <ul class="foot__links">
+      <li><a href="privacy.html">Политика обработки данных</a></li>
+      <li><a href="consent.html">Согласие на обработку данных</a></li>
+      <li><button type="button" class="linklike" id="cookie-open">Настройки куки (cookie)</button></li>
+    </ul>
+  </div>
+  <div class="wrap foot__bottom"><p data-k="credits"></p><p data-demo>Демо-сайт студии: компания, реквизиты, номера договоров и отзывы — примеры.</p></div>
+</footer>
+
+<nav class="dock" aria-label="Быстрые действия">
+  <a href="#calc" data-goal="dock_calc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 7h8M8 11h2m3 0h3M8 15h2m3 0h3M8 18h2m3 0h3"/></svg>Рассчитать</a>
+  <a href="#tracker" data-goal="dock_tracker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Где машина</a>
+  <a href="#lead" class="dock__main" data-goal="dock_lead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Написать</a>
+</nav>
+
+<div class="cookie" id="cookie" role="dialog" aria-label="Куки (cookie)" hidden>
+  <p>Сайт использует куки (cookie). Аналитика Яндекс Метрики включится, только если вы разрешите. <a href="privacy.html">Подробнее</a></p>
+  <div class="cookie__act"><button class="btn btn--line btn--sm" data-cookie="necessary">Только нужные</button><button class="btn btn--accent btn--sm" data-cookie="all">Разрешить</button></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<dialog class="viewer" id="viewer"><button class="viewer__x" type="button" aria-label="Закрыть">×</button><img alt=""></dialog>
+<noscript><p class="nojs">Для калькулятора и трекера включите JavaScript. Телефон и реквизиты — внизу страницы.</p></noscript>
+</body>
+</html>
